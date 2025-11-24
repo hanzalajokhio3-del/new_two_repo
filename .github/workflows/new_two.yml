@@ -1,0 +1,16 @@
+    name: Get Tag Name
+    on:
+      push:
+        tags:
+          - 'v*.*.*'
+          - '*.*.*'
+
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Extract tag name
+            id: get_tag
+            run: echo "TAG_NAME=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          - name: Use tag name
+            run: echo "The tag name is ${{ steps.get_tag.outputs.TAG_NAME }}"
